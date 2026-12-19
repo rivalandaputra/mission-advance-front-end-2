@@ -9,17 +9,13 @@ name: Deploy CHILL to GitHub Pages
 
 # ========================================
 # 2. TRIGGER
-# Menjalankan workflow setiap ada push ke branch main.
+# Workflow GitHub Pages dinonaktifkan.
+# Deployment aplikasi menggunakan Vercel.
 # ========================================
 
 on:
-  push:
-    branches:
-      - main
-
   workflow_dispatch:
-
-
+  
 # ========================================
 # 3. PERMISSIONS
 # Memberikan izin untuk membaca repository dan melakukan deployment.
