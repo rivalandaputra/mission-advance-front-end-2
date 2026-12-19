@@ -1,163 +1,131 @@
-# CHILL - Movie Streaming App
+# CHILL – Movie Streaming App
 
-A movie streaming website built with React JS as part of the Harisenin Full Stack Web Development Bootcamp — Mission Advance Front End 1.
+**Mission Advance Front End 2 | Harisenin.com**
 
-CHILL allows users to explore movies, search for their favorite titles, and manage their personal watchlist with different viewing statuses. This project integrates Axios and MockAPI to implement CRUD operations using a REST API.
+CHILL adalah aplikasi Movie Streaming berbasis React yang dikembangkan sebagai kelanjutan dari Mission Advance Front End 1. Pada mission ini, fokus pengembangan adalah penerapan **Redux Toolkit untuk state management** dan integrasi REST API untuk mengelola data Daftar Saya.
 
-## Preview
+## Live Demo
 
-**CHILL Movie App** is a streaming platform interface featuring movie categories, continue watching, and a personal watchlist integrated with MockAPI.
+[CHILL – Mission Advance Front End 2](https://mission-advance-front-end-2.vercel.app)
+
+## Repository
+
+[GitHub – Mission Advance Front End 2](https://github.com/rivalandaputra/mission-advance-front-end-2)
 
 ## Features
 
-- **Login & Register** — User authentication interface.
-- **Movie Categories** — Browse movies based on different categories.
-- **Continue Watching** — Display movies with their viewing progress.
-- **Search Movies** — Search movies by title.
-- **My List** — Add and remove movies from a personal watchlist.
-- **Watch Status** — Update movie status:
-  - Belum Ditonton
-  - Sedang Ditonton
-  - Selesai Ditonton
-- **REST API Integration** — Retrieve and manage watchlist data using MockAPI.
-- **CRUD Operations** — Create, Read, Update, and Delete watchlist data through Axios.
-- **Local Storage** — Store user registration data in the browser.
-- **Responsive Design** — Optimized for desktop and mobile screens.
+- Login dan Register interface.
+- Movie catalog dengan beberapa kategori film.
+- Search movie berdasarkan judul.
+- Continue Watching section.
+- Daftar Saya (My List).
+- Add movie to My List.
+- Update status tontonan film.
+- Delete movie dari My List.
+- Sinkronisasi data melalui REST API.
+- Global state management menggunakan Redux Toolkit.
 
-## Technologies Used
+## Tech Stack
 
 - React JS
+- Vite
 - JavaScript
-- HTML5
-- CSS3
 - React Router DOM
+- Redux Toolkit
+- React Redux
 - Axios
 - MockAPI
-- Vite
-- Browser Local Storage
-- Git & GitHub
+- CSS
 
-## React Concepts Implemented
+## State Management
 
-This project implements several React concepts and API integration techniques:
+Aplikasi menggunakan Redux Toolkit untuk mengelola data Daftar Saya secara global.
 
-- **useState** — Manage application states.
-- **useEffect** — Fetch data from the API when the component is mounted.
-- **Array of Objects** — Store and manage movie data.
-- **Axios** — Handle HTTP requests to the REST API.
-- **REST API** — Integrate the application with MockAPI.
-- **CRUD Operations** — Implement GET, POST, PUT, and DELETE requests.
-- **Props** — Share data and functions between components.
-- **Array Methods** — Use `map()`, `filter()`, and `some()` to manage movie data.
-- **Async/Await** — Handle asynchronous API requests.
-- **React Router** — Handle navigation between pages.
-- **Local Storage** — Persist user registration data in the browser.
+Struktur Redux:
+
+```text
+src/
+└── store/
+    └── redux/
+        ├── movieReducer.js
+        └── store.js
+```
 
 ## API Integration
 
-This project uses **MockAPI** as a fake REST API to manage the user's personal watchlist.
+Integrasi REST API menggunakan Axios dan MockAPI.
 
-| HTTP Method | Operation | Description |
+Operasi API yang diimplementasikan:
+
+| Method | Function | Description |
 |---|---|---|
-| GET | Read | Retrieve watchlist data |
-| POST | Create | Add a movie to My List |
-| PUT | Update | Update movie viewing status |
-| DELETE | Delete | Remove a movie from My List |
+| GET | getMovies | Mengambil data film |
+| POST | addMovie | Menambahkan film |
+| PUT | updateMovie | Memperbarui status film |
+| DELETE | deleteMovie | Menghapus film |
 
-The movie catalog is managed using local JavaScript data, while personal watchlist data is stored and managed through MockAPI.
+Data hasil GET disimpan ke Redux Store dan ditampilkan melalui komponen React menggunakan `useSelector`.
 
-## Project Structure
+## Installation
 
-```text
-mission-advance-front-end-1/
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   │   ├── Auth.css
-│   │   ├── ContinueWatching.jsx
-│   │   ├── Footer.jsx
-│   │   ├── Home.css
-│   │   ├── Home.jsx
-│   │   ├── Login.jsx
-│   │   ├── MovieCard.jsx
-│   │   ├── MovieSection.jsx
-│   │   ├── MyList.jsx
-│   │   ├── NavbarTemp.jsx
-│   │   └── Register.jsx
-│   ├── data/
-│   │   └── movies.js
-│   ├── services/
-│   │   └── api/
-│   │       └── movieService.js
-│   ├── App.css
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── .gitignore
-├── index.html
-├── package.json
-├── vercel.json
-├── vite.config.js
-└── README.md
-```
-
-## Installation & Setup
-
-Follow these steps to run the project locally.
-
-**1. Clone the repository**
+Clone repository:
 
 ```bash
-git clone https://github.com/rivalandaputra/mission-advance-front-end-1.git
+git clone https://github.com/rivalandaputra/mission-advance-front-end-2.git
 ```
 
-**2. Navigate to the project folder**
+Masuk ke folder project:
 
 ```bash
-cd mission-advance-front-end-1
+cd mission-advance-front-end-2
 ```
 
-**3. Install dependencies**
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-**4. Configure Environment Variables**
-
-Create a `.env` file in the root project directory and add the following configuration:
+Buat file `.env` di root project:
 
 ```env
 VITE_API_URL=https://6b003d627fc363ccff09f64f.mockapi.io
 ```
 
-**5. Run the development server**
+Jalankan aplikasi:
 
 ```bash
 npm run dev
 ```
 
-Open the local URL displayed in your terminal to view the application.
+## Build & Lint
 
-**6. Build for production**
+Production build:
 
 ```bash
 npm run build
 ```
 
-## Learning Objectives
+Lint:
 
-This project was developed to practice and strengthen React JS skills, particularly component-based architecture, state management, asynchronous JavaScript, REST API integration, and CRUD operations using Axios and MockAPI.
+```bash
+npm run lint
+```
 
-## Author
+## Deployment
 
-**Rival Andaputra**
+Aplikasi di-deploy menggunakan Vercel dan terhubung dengan repository GitHub Mission Advance Front End 2.
 
-Full Stack Web Development Student — Harisenin Bootcamp
+**Live URL:** https://mission-advance-front-end-2.vercel.app
 
-GitHub: [@rivalandaputra](https://github.com/rivalandaputra)
+## Project Information
+
+- Project: CHILL Movie Streaming App
+- Program: Harisenin.com
+- Mission: Advance Front End 2
+- Developer: Rival Andaputra
+- Repository: `mission-advance-front-end-2`
 
 ---
 
-Developed as part of **Harisenin Full Stack Web Development Bootcamp — Mission Advance Front End 1**.
+*Developed as part of the Harisenin.com Front End Development Mission.*
